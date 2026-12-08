@@ -103,21 +103,30 @@
         </header>
 
         <main>
-            <h1>Maintenance</h1>
-	    <h2>The portal you tried to reach has been shut down as part of ongoing migration work.</h2>
-	    <p>
-	    We are currently in the process of migrating the IDP infrastructure for openSUSE and SUSE community services to SUSEID, our new identity platform.
-	    </p>
-	    <p>
-	    Registrations for new community accounts are suspended while we perform this work, and will become available in SUSEID on 2026-12-08.
-	    </p>
-	    <p><br></p>
-	    <p>
-	    For further information, please read the <a href="https://lists.opensuse.org/archives/list/project@lists.opensuse.org/thread/WMRL777DYHFHSNYB6ZSJWAJVYTS7ULYM/">migration announcement</a> and the <a href="https://en.opensuse.org/openSUSE:SUSEID">wiki article</a>.
-	    <p>
-	    <p>
-	    To log in with an existing community account you can visit SUSEID at <a href="https://id.suse.com">https://id.suse.com/</a> already.
-	    </p>
+		<h2>The portal you tried to reach has been shut down.</h2>
+		<br>
+		<p>
+			The IDP infrastructure for openSUSE and SUSE community services migrated to SUSEID, the new identity platform.
+		</p>
+		<br>
+		<p>
+			For further information, please read the <a href="https://lists.opensuse.org/archives/list/project@lists.opensuse.org/thread/WMRL777DYHFHSNYB6ZSJWAJVYTS7ULYM/">migration announcement</a> and the <a href="https://en.opensuse.org/openSUSE:SUSEID">wiki article</a>.
+		</p>
+		<br>
+		<p>Redirecting to SUSEID at <a href="https://id.suse.com/">https://id.suse.com/</a> in <span id="seconds"></span> seconds ...</p>
+		<script>
+			const element = document.querySelector('#seconds');
+			let seconds = 10;
+			element.textContent = seconds;
+			const timer = setInterval(() => {
+				seconds--;
+				element.textContent = seconds;
+				if (seconds === 0) {
+					clearInterval(timer);
+					window.location.replace('https://id.suse.com/');
+				}
+			}, 1000);
+		</script>
         </main>
 
         <footer>
